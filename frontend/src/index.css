@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --midnight: #091426;
+  --xmas-red: #8b151b;
+  --burgundy: #5c1017;
+  --xmas-green: #123d2b;
+  --gold: #d4af37;
+  --parchment: #f1d5a5;
+  --parchment-light: #f5deb3;
+  --snow: #fffdf7;
+  --dark-brown: #321a12;
+  --cream: #fff1d0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: #091426;
+  color: #321a12;
+  font-family: 'Lora', 'Crimson Text', Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* Enchanting Winter Christmas Night Sky */
+.winter-bg {
+  background-color: #091426;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 50%),
+    radial-gradient(ellipse at 12% 85%, rgba(18, 61, 43, 0.48) 0%, transparent 48%),
+    radial-gradient(ellipse at 88% 82%, rgba(92, 16, 23, 0.42) 0%, transparent 48%),
+    linear-gradient(180deg, #07101f 0%, #0d1d38 45%, #122645 72%, #0a172c 100%);
+}
+
+/* Legacy parchment alias keeps cards & panels warm & readable */
+.parchment-bg {
+  background-color: #091426;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 15% 88%, rgba(18, 61, 43, 0.42) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 85%, rgba(92, 16, 23, 0.4) 0%, transparent 50%),
+    linear-gradient(180deg, #07101f 0%, #0d1d38 50%, #091426 100%);
+}
+
+.parchment-card {
+  background-color: #f1d5a5;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(255, 253, 247, 0.88), transparent 65%),
+    radial-gradient(ellipse at bottom right, rgba(212, 175, 55, 0.25), transparent 60%);
+  border: 2px solid #d4af37;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 3px #f1d5a5,
+    inset 0 0 0 4px rgba(139, 21, 27, 0.35),
+    inset 0 0 40px rgba(139, 90, 43, 0.14);
+}
+
+.winter-glass-card {
+  background: linear-gradient(160deg, rgba(9, 20, 38, 0.88) 0%, rgba(15, 32, 58, 0.82) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 253, 247, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.velvet-banner {
+  background: linear-gradient(180deg, #8b151b 0%, #5c1017 65%, #380b0b 100%);
+  border: 2px solid #d4af37;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 2px rgba(212, 175, 55, 0.3);
+}
+
+.ornate-border {
+  position: relative;
+  border: 2px solid #d4af37;
+  background: linear-gradient(180deg, rgba(241, 213, 165, 0.96) 0%, rgba(232, 201, 155, 0.95) 100%);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 4px rgba(92, 16, 23, 0.78),
+    inset 0 0 0 6px rgba(212, 175, 55, 0.65);
+}
+
+.wax-seal-btn {
+  background: radial-gradient(circle at 32% 28%, #a61c24 0%, #8b151b 48%, #5c1017 85%, #380b0b 100%);
+  color: #fffdf7;
+  border: 2px solid #d4af37;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.52),
+    inset 0 1px 3px rgba(255, 253, 247, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.wax-seal-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.62),
+    0 0 20px rgba(212, 175, 55, 0.55);
+  filter: brightness(1.08);
+}
+
+.wax-seal-btn:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #d4af37 20%, #f1d5a5 50%, #d4af37 80%, transparent 100%);
+}
+
+.house-banner-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
+}
+
+/* Christmas string lights */
+.fairy-light {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  animation: twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(105vh) translateX(32px);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0.2;
+  }
+}
+
+.animate-snowfall {
+  animation: snowfall linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
+.animate-sway {
+  transform-origin: top center;
+  animation: sway 5.5s ease-in-out infinite;
+}
+
+.animate-confetti {
+  animation: confettiFall linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-snowfall,
+  .animate-twinkle,
+  .animate-sway,
+  .animate-confetti {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #091426;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8b151b;
+}
