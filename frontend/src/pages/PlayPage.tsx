@@ -11,6 +11,7 @@ import { HouseBadge } from '../components/HouseBanner';
 import { CountdownTimer } from '../components/CountdownTimer';
 import { FloatingMobileChat, HouseChatPanel } from '../components/HouseChat';
 import { SnowAndSparkles } from '../components/SnowAndSparkles';
+import { QuizProtection } from '../components/QuizProtection';
 
 export const PlayPage: React.FC = () => {
   const { code = '' } = useParams();
@@ -230,9 +231,16 @@ export const PlayPage: React.FC = () => {
     );
   };
 
+  const isQuizProtected = Boolean(activeQ && !showLeaderboardOverlay);
+
   return (
-    <div className="winter-bg relative min-h-screen px-3 sm:px-5 py-3 sm:py-5 text-snow pb-24 lg:pb-6">
+    <div className={`winter-bg relative min-h-screen px-3 sm:px-5 py-3 sm:py-5 text-snow pb-24 lg:pb-6 ${isQuizProtected ? 'quiz-protected' : ''}`}>
       <SnowAndSparkles lite />
+      <QuizProtection
+        active={isQuizProtected}
+        participantName={participant?.displayName || roomState?.participant?.displayName || 'Wizard'}
+        roomCode={roomCode}
+      />
 
       <div className="relative z-20 max-w-7xl mx-auto">
         {/* TOP SECTION: Crisply aligned on both mobile (2 clean rows) and desktop (1 row) */}
