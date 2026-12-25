@@ -614,12 +614,12 @@ export const HostDashboardPage: React.FC = () => {
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-ui text-xs">
                 {[
-                  { id: 'SINGLE_CHOICE', label: '🎯 Single Choice' },
-                  { id: 'MULTIPLE_SELECT', label: '☑️ Multi-Select' },
-                  { id: 'TRUE_FALSE', label: '⚡ True / False' },
-                  { id: 'IMAGE', label: '🖼️ Image & Guess' },
-                  { id: 'CODE', label: '💻 Code Snippet' },
-                  { id: 'TEXT', label: '✍️ Text Riddle' },
+                  { id: 'SINGLE_CHOICE', label: 'Single Choice' },
+                  { id: 'MULTIPLE_SELECT', label: 'Multi-Select' },
+                  { id: 'TRUE_FALSE', label: 'True / False' },
+                  { id: 'IMAGE', label: 'Image & Guess' },
+                  { id: 'CODE', label: 'Code Snippet' },
+                  { id: 'TEXT', label: 'Text Riddle' },
                 ].map((t) => (
                   <button
                     key={t.id}
