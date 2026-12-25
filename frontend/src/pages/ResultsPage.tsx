@@ -7,14 +7,51 @@ import { BrandCrest } from '../components/BrandCrest';
 import { HouseBanner } from '../components/HouseBanner';
 import { SnowAndSparkles } from '../components/SnowAndSparkles';
 
+const JINGLE_BELLS_URL =
+  'https://upload.wikimedia.org/wikipedia/commons/4/4d/Jingle_Bells_%28ISRC_USUAN1100187%29.mp3';
+
+// Exact "Jingle Bells" chorus notes (Hz) & durations (beats) as instant fallback
+const JINGLE_BELLS_MELODY: [number, number][] = [
+  // Jin-gle bells, jin-gle bells, jin-gle all the way
+  [659.25, 1], [659.25, 1], [659.25, 2],
+  [659.25, 1], [659.25, 1], [659.25, 2],
+  [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 4],
+  // Oh what fun it is to ride in a one-horse open sleigh
+  [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+  [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+  [659.25, 1], [587.33, 1], [587.33, 1], [659.25, 1], [587.33, 2], [783.99, 2],
+  // Jin-gle bells, jin-gle bells, jin-gle all the way
+  [659.25, 1], [659.25, 1], [659.25, 2],
+  [659.25, 1], [659.25, 1], [659.25, 2],
+  [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 4],
+  // Oh what fun it is to ride in a one-horse open sleigh!
+  [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5],
+  [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
+  [783.99, 1], [783.99, 1], [698.46, 1], [587.33, 1], [523.25, 4],
+];
+
 export const ResultsPage: React.FC = () => {
   const { code = '' } = useParams();
   const roomCode = code.toUpperCase();
   const [lb, setLb] = useState<LeaderboardPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [soundOn, setSoundOn] = useState(false);
+  const audioElRef = useRef<HTMLAudioElement | null>(null);
   const audioTimerRef = useRef<number | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
+
+  const stopAllAudio = () => {
+    if (audioElRef.current) {
+      audioElRef.current.pause();
+      audioElRef.current.currentTime = 0;
+    }
+    if (audioTimerRef.current) {
+      window.clearTimeout(audioTimerRef.current);
+      audioTimerRef.current = null;
+    }
+    audioCtxRef.current?.close().catch(() => {});
+    audioCtxRef.current = null;
+  };
 
   useEffect(() => {
     apiFetch(`/api/rooms/${roomCode}/leaderboard`)
@@ -23,45 +60,72 @@ export const ResultsPage: React.FC = () => {
       .finally(() => setLoading(false));
 
     return () => {
-      if (audioTimerRef.current) window.clearInterval(audioTimerRef.current);
-      audioCtxRef.current?.close().catch(() => {});
+      stopAllAudio();
     };
   }, [roomCode]);
 
-  // Subtle festive celesta/chime melody using Web Audio API (no external audio assets needed)
-  const toggleMusic = () => {
-    if (soundOn) {
-      if (audioTimerRef.current) window.clearInterval(audioTimerRef.current);
-      audioTimerRef.current = null;
-      audioCtxRef.current?.close().catch(() => {});
-      audioCtxRef.current = null;
-      setSoundOn(false);
-      return;
-    }
+  const startSynthJingleBells = () => {
     try {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
       const ctx = new AudioCtx();
       audioCtxRef.current = ctx;
-      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 739.99];
+      const beatMs = 260;
       let idx = 0;
-      const playNote = () => {
+
+      const scheduleNext = () => {
+        if (!audioCtxRef.current) return;
+        const [freq, beats] = JINGLE_BELLS_MELODY[idx % JINGLE_BELLS_MELODY.length];
+        const durSec = (beats * beatMs) / 1000;
+
+        // Bright bell-like tone
         const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.value = notes[idx % notes.length];
-        gain.gain.setValueAtTime(0.06, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+        osc.frequency.value = freq;
+        overtone.type = 'sine';
+        overtone.frequency.value = freq * 2;
+
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durSec * 0.95);
+
         osc.connect(gain);
+        overtone.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.75);
+        overtone.start();
+        osc.stop(ctx.currentTime + durSec);
+        overtone.stop(ctx.currentTime + durSec);
+
         idx++;
+        audioTimerRef.current = window.setTimeout(scheduleNext, beats * beatMs);
       };
-      playNote();
-      audioTimerRef.current = window.setInterval(playNote, 650);
+
+      scheduleNext();
       setSoundOn(true);
     } catch {
       setSoundOn(false);
+    }
+  };
+
+  // Play real "Jingle Bells" MP3 (Kevin MacLeod CC-BY 3.0); gracefully fall back to synthesized Jingle Bells chorus
+  const toggleMusic = async () => {
+    if (soundOn) {
+      stopAllAudio();
+      setSoundOn(false);
+      return;
+    }
+    try {
+      if (!audioElRef.current) {
+        const audio = new Audio(JINGLE_BELLS_URL);
+        audio.loop = true;
+        audio.volume = 0.55;
+        audioElRef.current = audio;
+      }
+      await audioElRef.current.play();
+      setSoundOn(true);
+    } catch {
+      startSynthJingleBells();
     }
   };
 
@@ -109,7 +173,7 @@ export const ResultsPage: React.FC = () => {
         className="fixed top-4 right-4 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-gold/60 text-cream font-ui text-xs font-semibold hover:bg-white/20 backdrop-blur"
       >
         {soundOn ? <Volume2 className="w-4 h-4 text-gold" /> : <VolumeX className="w-4 h-4 text-gold" />}
-        {soundOn ? 'Mute Music' : 'Play Music'}
+        {soundOn ? 'Mute Jingle Bells' : 'Play Jingle Bells'}
       </button>
 
       <div className="relative z-20 max-w-5xl mx-auto text-center">
@@ -205,6 +269,9 @@ export const ResultsPage: React.FC = () => {
         </p>
         <p className="font-display text-xs sm:text-sm tracking-[0.28em] text-gold font-bold mt-2">
           Build • Learn • Create
+        </p>
+        <p className="font-ui text-[10px] text-cream/45 mt-4">
+          Music: &ldquo;Jingle Bells&rdquo; by Kevin MacLeod (incompetech.com) — CC BY 3.0
         </p>
       </div>
     </div>
