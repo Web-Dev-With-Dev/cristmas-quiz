@@ -820,23 +820,71 @@ export const HostDashboardPage: React.FC = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-ui text-xs">
-              <input value={qCategory} onChange={(e) => setQCategory(e.target.value)} placeholder="Category" className="px-2.5 py-2 rounded-lg bg-cream border border-gold" />
-              <select value={qDifficulty} onChange={(e) => setQDifficulty(e.target.value as any)} className="px-2 py-2 rounded-lg bg-cream border border-gold">
-                <option value="EASY">Easy</option>
-                <option value="MEDIUM">Medium</option>
-                <option value="HARD">Hard</option>
-              </select>
-              <input type="number" value={qTimer} onChange={(e) => setQTimer(Number(e.target.value))} min={5} max={180} title="Timer (sec)" className="px-2.5 py-2 rounded-lg bg-cream border border-gold" />
-              <input type="number" value={qMaxMarks} onChange={(e) => setQMaxMarks(Number(e.target.value))} min={10} max={1000} title="Points" className="px-2.5 py-2 rounded-lg bg-cream border border-gold" />
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-ui text-xs">
+              <div>
+                <label className="block font-ui text-[11px] font-bold uppercase tracking-wider text-dark-brown mb-1">
+                  Category
+                </label>
+                <input
+                  value={qCategory}
+                  onChange={(e) => setQCategory(e.target.value)}
+                  placeholder="e.g., Harry Potter"
+                  className="w-full px-2.5 py-2 rounded-lg bg-cream border border-gold"
+                />
+              </div>
+              <div>
+                <label className="block font-ui text-[11px] font-bold uppercase tracking-wider text-dark-brown mb-1">
+                  Difficulty
+                </label>
+                <select
+                  value={qDifficulty}
+                  onChange={(e) => setQDifficulty(e.target.value as any)}
+                  className="w-full px-2 py-2 rounded-lg bg-cream border border-gold"
+                >
+                  <option value="EASY">Easy</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="HARD">Hard</option>
+                </select>
+              </div>
+              <div>
+                <label className="block font-ui text-[11px] font-bold uppercase tracking-wider text-dark-brown mb-1">
+                  Timer (seconds)
+                </label>
+                <input
+                  type="number"
+                  value={qTimer}
+                  onChange={(e) => setQTimer(Number(e.target.value))}
+                  min={5}
+                  max={180}
+                  className="w-full px-2.5 py-2 rounded-lg bg-cream border border-gold"
+                />
+              </div>
+              <div>
+                <label className="block font-ui text-[11px] font-bold uppercase tracking-wider text-dark-brown mb-1">
+                  Max Points
+                </label>
+                <input
+                  type="number"
+                  value={qMaxMarks}
+                  onChange={(e) => setQMaxMarks(Number(e.target.value))}
+                  min={10}
+                  max={1000}
+                  className="w-full px-2.5 py-2 rounded-lg bg-cream border border-gold"
+                />
+              </div>
             </div>
 
-            <input
-              value={qExplanation}
-              onChange={(e) => setQExplanation(e.target.value)}
-              placeholder="Fun explanation / reveal note (optional)"
-              className="w-full px-3 py-2 rounded-lg bg-cream border border-gold text-sm"
-            />
+            <div>
+              <label className="block font-ui text-[11px] font-bold uppercase tracking-wider text-dark-brown mb-1">
+                Explanation (shown when answer is revealed, optional)
+              </label>
+              <input
+                value={qExplanation}
+                onChange={(e) => setQExplanation(e.target.value)}
+                placeholder="e.g., Dumbledore returned James Potter's Invisibility Cloak."
+                className="w-full px-3 py-2 rounded-lg bg-cream border border-gold text-sm"
+              />
+            </div>
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setShowAddQ(false)} className="px-4 py-2 font-ui text-sm">
                 Cancel
