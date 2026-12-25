@@ -187,10 +187,6 @@ export const LandingPage: React.FC = () => {
               {loading ? 'SORTING INTO HOUSE...' : 'ENTER THE GREAT HALL'}
             </button>
           </form>
-
-          <p className="text-center font-ui text-[11px] text-dark-brown/70 mt-4">
-            No signup or password required • Demo room: <strong className="text-[#8B151B]">GDG26X</strong>
-          </p>
         </motion.div>
 
         {/* Small Host Login button */}

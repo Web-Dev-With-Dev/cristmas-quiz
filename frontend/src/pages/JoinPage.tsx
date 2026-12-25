@@ -145,10 +145,6 @@ export const JoinPage: React.FC = () => {
               {loading ? 'Sorting Into House...' : 'Join the Championship'}
             </button>
           </form>
-
-          <p className="text-center font-ui text-xs text-dark-brown/65 mt-5">
-            Default demo room code: <strong className="text-burgundy tracking-wider">GDG26X</strong>
-          </p>
         </div>
       </div>
 
